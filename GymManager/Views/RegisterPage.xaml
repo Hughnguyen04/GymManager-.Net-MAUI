@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GymManager.Views.RegisterPage"
+             Title="📝 Trang Đăng Ký">
+
+    <Grid>
+
+        <!-- Ảnh nền -->
+        <Image Source="register1.jpg"
+     Aspect="AspectFill"
+     Opacity="0.6"
+     Grid.RowSpan="1"/>
+        <ScrollView>
+            <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
+
+                <!-- Header -->
+                <Label Text="Tạo Tài Khoản Mới"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#1976D2"
+                   HorizontalTextAlignment="Center"/>
+
+                <!-- Username Entry -->
+                <Frame BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="0"
+                   HasShadow="True">
+                    <Entry Placeholder="👨‍💼 Tên Đăng Nhập:"
+                       Text="{Binding Username}"
+                       FontSize="16"
+                       TextColor="Black"
+                       VerticalOptions="Center"/>
+                </Frame>
+
+                <!-- Password Entry -->
+                <Frame BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="0"
+                   HasShadow="True">
+                    <Entry Placeholder="🔒 Mật Khẩu:"
+                       Text="{Binding Password}"
+                       IsPassword="True"
+                       FontSize="16"
+                       TextColor="Black"
+                       VerticalOptions="Center"/>
+                </Frame>
+
+                <!-- Register Button -->
+                <Button Text="Đăng ký"
+                    Command="{Binding RegisterCommand}"
+                    BackgroundColor="#1976D2"
+                    TextColor="White"
+                    CornerRadius="20"
+                    HeightRequest="50"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HorizontalOptions="FillAndExpand"/>
+
+                <Button Text="Trở lại"
+                    Clicked="BackButton_Clicked"
+                    BackgroundColor="#388E3C"
+                    TextColor="White"
+                    CornerRadius="20"
+                    HeightRequest="50"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HorizontalOptions="FillAndExpand"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

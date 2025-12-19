@@ -1,0 +1,100 @@
+<ContentPage
+    x:Class="GymManager.Views.WorkoutPlanPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="🗓️ Trang Kế Hoạch Tập Luyện">
+    <Grid>
+
+        <!-- Ảnh nền -->
+        <Image Source="home.jpg"
+        Aspect="AspectFill"
+        Opacity="0.6"
+        Grid.RowSpan="1"/>
+        <ScrollView>
+            <VerticalStackLayout Spacing="20" Padding="20">
+
+                <!-- TITLE -->
+                <Label Text="📘 Tạo Giáo Án Tập Luyện"
+                   FontSize="28"
+                   TextColor="#FF9800"
+                   HorizontalOptions="Center"/>
+
+                <!-- SEARCH SECTION -->
+                <Frame BackgroundColor="#1E1E1E" Padding="15" CornerRadius="15">
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label Text="🔎 TÌM THÀNH VIÊN" TextColor="White" FontAttributes="Bold"/>
+
+                        <Entry Placeholder="Nhập tên"
+                           Text="{Binding SearchName}"
+                           TextColor="White"
+                           PlaceholderColor="#888"/>
+
+                        <Entry Placeholder="Nhập số điện thoại"
+                           Text="{Binding SearchPhone}"
+                           Keyboard="Telephone"
+                           TextColor="White"
+                           PlaceholderColor="#888"/>
+
+                        <Button Text="Tìm kiếm"
+                            Command="{Binding SearchCommand}"
+                            BackgroundColor="#2196F3"
+                            TextColor="White"
+                            CornerRadius="12"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- MEMBER INFO -->
+                <Frame BackgroundColor="#2A2A2A"
+                   Padding="15"
+                   CornerRadius="15"
+                   IsVisible="{Binding IsMemberFound}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="✔ Thành viên được chọn:" 
+                           TextColor="#4CAF50"
+                           FontAttributes="Bold"/>
+
+                        <Label Text="{Binding SelectedMember.Name}" 
+                           TextColor="White"/>
+                        <Label Text="{Binding SelectedMember.Phone}" 
+                           TextColor="White"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- PLAN INPUT -->
+                <Frame BackgroundColor="#1E1E1E" Padding="15" CornerRadius="15">
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label Text="📝 Thông Tin Giáo Án" TextColor="White" FontAttributes="Bold"/>
+
+                        <Entry Placeholder="Tên giáo án"
+                           Text="{Binding PlanName}"
+                           TextColor="White"
+                           PlaceholderColor="#888"/>
+
+                        <Editor Placeholder="Mô tả"
+                            AutoSize="TextChanges"
+                            Text="{Binding Description}"
+                            TextColor="White"
+                            PlaceholderColor="#888"/>
+
+                        <Entry Placeholder="Thời gian (ví dụ: 30 ngày)"
+                           Text="{Binding Duration}"
+                           TextColor="White"
+                           PlaceholderColor="#888"/>
+
+                        <Button Text="➕ Thêm Giáo Án"
+                            Command="{Binding AddPlanCommand}"
+                            BackgroundColor="#4CAF50"
+                            TextColor="White"
+                            CornerRadius="12"/>
+                    </VerticalStackLayout>
+
+                </Frame>
+                <Button Text="⬅️ Trở lại" Clicked="Back_Clicked" BackgroundColor="#2196F3" TextColor="white" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

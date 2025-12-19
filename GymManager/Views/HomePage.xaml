@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="GymManager.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="🏠 Trang Chủ">
+
+    <Grid>
+
+        <!-- Background Image -->
+        <Image Source="home1.jpg"
+               Aspect="AspectFill"
+               Opacity="0.6"/>
+
+        <ScrollView>
+            <VerticalStackLayout Padding="25" Spacing="25">
+
+                <!-- Title -->
+                <Label Text="🏋️‍♂️ Quản lý phòng tập thể hình"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="White"/>
+
+                <Label Text="Chào mừng bạn!"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       TextColor="#BBBBBB"/>
+
+                <!-- Menu Grid -->
+                <Grid RowSpacing="20"
+                      ColumnSpacing="20"
+                      ColumnDefinitions="*,*"
+                      RowDefinitions="Auto, Auto, Auto, Auto, Auto">
+
+                    <!-- Add Member -->
+                    <Frame Grid.Row="0" Grid.Column="0"
+                           CornerRadius="20" Padding="20"
+                           BackgroundColor="#1E1E1E" HasShadow="True">
+                        <VerticalStackLayout>
+                            <Label Text="➕" FontSize="40"
+                                   HorizontalOptions="Center"
+                                   TextColor="#4CAF50"/>
+                            <Label Text="Thêm thành viên"
+                                   HorizontalOptions="Center"
+                                   TextColor="White"
+                                   FontAttributes="Bold"/>
+                            <Button Text="Mở" Clicked="AddMember_Clicked"
+                                    BackgroundColor="#4CAF50"
+                                    TextColor="White" CornerRadius="10"
+                                    Margin="0,10,0,0"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- View Members -->
+                    <Frame Grid.Row="0" Grid.Column="1"
+                           CornerRadius="20" Padding="20"
+                           BackgroundColor="#1E1E1E" HasShadow="True">
+                        <VerticalStackLayout>
+                            <Label Text="📋" FontSize="40"
+                                   HorizontalOptions="Center"
+                                   TextColor="#2196F3"/>
+                            <Label Text="Danh sách thành viên"
+                                   HorizontalOptions="Center"
+                                   TextColor="White"
+                                   FontAttributes="Bold"/>
+                            <Button Text="Mở" Clicked="ViewMember_Clicked"
+                                    BackgroundColor="#2196F3"
+                                    TextColor="White" CornerRadius="10"
+                                    Margin="0,10,0,0"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Payment -->
+                    <Frame Grid.Row="1" Grid.Column="0"
+                           CornerRadius="20" Padding="20"
+                           BackgroundColor="#1E1E1E" HasShadow="True">
+                        <VerticalStackLayout>
+                            <Label Text="💳" FontSize="40"
+                                   HorizontalOptions="Center"
+                                   TextColor="#FF7043"/>
+                            <Label Text="Thanh toán"
+                                   HorizontalOptions="Center"
+                                   TextColor="White"
+                                   FontAttributes="Bold"/>
+                            <Button Text="Mở" Clicked="Payment_Clicked"
+                                    BackgroundColor="#FF7043"
+                                    TextColor="White" CornerRadius="10"
+                                    Margin="0,10,0,0"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Payment History -->
+                    <Frame Grid.Row="1" Grid.Column="1"
+                           CornerRadius="20" Padding="20"
+                           BackgroundColor="#1E1E1E" HasShadow="True">
+                        <VerticalStackLayout>
+                            <Label Text="📊" FontSize="40"
+                                   HorizontalOptions="Center"
+                                   TextColor="Orange"/>
+                            <Label Text="Lịch sử thanh toán"
+                                   HorizontalOptions="Center"
+                                   TextColor="White"
+                                   FontAttributes="Bold"/>
+                            <Button Text="Mở" Clicked="ViewPayment_Clicked"
+                                    BackgroundColor="Orange"
+                                    TextColor="White" CornerRadius="10"
+                                    Margin="0,10,0,0"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- View Manager -->
+                    <Frame Grid.Row="3" Grid.Column="0"
+                           CornerRadius="20" Padding="20"
+                           BackgroundColor="#1E1E1E" HasShadow="True">
+                        <VerticalStackLayout>
+                            <Label Text="🧑‍💼" FontSize="40"
+                                   HorizontalOptions="Center"
+                                   TextColor="#00E676"/>
+                            <Label Text="Tài khoản quản lý"
+                                   HorizontalOptions="Center"
+                                   TextColor="White"
+                                   FontAttributes="Bold"/>
+                            <Button Text="Mở" Clicked="ViewManager_Clicked"
+                                    BackgroundColor="#00E676"
+                                    TextColor="White" CornerRadius="10"
+                                    Margin="0,10,0,0"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Logout -->
+                    <Frame Grid.Row="3" Grid.Column="1"
+                           CornerRadius="20" Padding="20"
+                           BackgroundColor="#1E1E1E" HasShadow="True">
+                        <VerticalStackLayout>
+                            <Label Text="🚪" FontSize="40"
+                                   HorizontalOptions="Center"
+                                   TextColor="#FF5252"/>
+                            <Label Text="Đăng xuất"
+                                   HorizontalOptions="Center"
+                                   TextColor="White"
+                                   FontAttributes="Bold"/>
+                            <Button Text="Đăng xuất" Clicked="Logout_Clicked"
+                                    BackgroundColor="#FF5252"
+                                    TextColor="White" CornerRadius="10"
+                                    Margin="0,10,0,0"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                   
+
+                    <!-- Workout Plan -->
+                    <Frame Grid.Row="2" Grid.Column="0"
+                           CornerRadius="20" Padding="20"
+                           BackgroundColor="#1E1E1E" HasShadow="True">
+                        <VerticalStackLayout>
+                            <Label Text="📘" FontSize="40"
+                                   HorizontalOptions="Center"
+                                   TextColor="#4DD0E1"/>
+                            <Label Text="Kế hoạch tập luyện"
+                                   HorizontalOptions="Center"
+                                   TextColor="White"
+                                   FontAttributes="Bold"/>
+                            <Button Text="Mở" Clicked="WorkoutPlan_Clicked"
+                                    BackgroundColor="#4DD0E1"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    Margin="0,10,0,0"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- View Workout Plan -->
+                    <Frame Grid.Row="2" Grid.Column="1"
+                           CornerRadius="20" Padding="20"
+                           BackgroundColor="#1E1E1E" HasShadow="True">
+                        <VerticalStackLayout>
+                            <Label Text="📚" FontSize="40"
+                                   HorizontalOptions="Center"
+                                   TextColor="#81C784"/>
+                            <Label Text="Danh sách kế hoạch tập luyện"
+                                   HorizontalOptions="Center"
+                                   TextColor="White"
+                                   FontAttributes="Bold"/>
+                            <Button Text="Mở" Clicked="ViewWorkoutPlan_Clicked"
+                                    BackgroundColor="#81C784"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    Margin="0,10,0,0"/>
+                        </VerticalStackLayout>
+                    </Frame> 
+
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

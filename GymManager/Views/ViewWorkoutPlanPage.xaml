@@ -1,0 +1,73 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:GymManager.ViewModels"
+    x:Class="GymManager.Views.ViewWorkoutPlanPage"
+    Title="📋 Trang Danh sách giáo án">
+
+    <ContentPage.BindingContext>
+        <vm:ViewWorkoutPlanViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid>
+
+        <!-- Ảnh nền -->
+        <Image Source="home1.jpg"
+        Aspect="AspectFill"
+        Opacity="0.6"
+        Grid.RowSpan="1"/>
+        <ScrollView>
+            <VerticalStackLayout Padding="20">
+
+                <!-- SEARCH -->
+                <Entry Placeholder="Tìm theo tên thành viên"
+                   Text="{Binding SearchMemberName}" />
+
+                <Entry Placeholder="Tìm theo tên giáo án"
+                   Text="{Binding SearchPlanName}" />
+
+                <!-- LIST -->
+                <CollectionView
+                x:Name="WorkoutList"
+                ItemsSource="{Binding FilteredWorkoutPlans}"
+                SelectionMode="Single">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BackgroundColor="#222" CornerRadius="12" Padding="15">
+                                <VerticalStackLayout Spacing="10">
+
+                                    <Label Text="{Binding MemberName}" TextColor="White" FontAttributes="Bold" />
+                                    <Label Text="{Binding PlanName}" TextColor="#FFA500" />
+                                    <Label Text="{Binding Description}" TextColor="#FFA500" />
+                                    <Label Text="{Binding Duration}" TextColor="LightGray" />
+
+                                    <HorizontalStackLayout Spacing="10">
+
+                                        <!-- UPDATE BUTTON -->
+                                        <Button Text="Cập nhật"
+                                            TextColor="White"
+                                            BackgroundColor="#007AFF"
+                                            Command="{Binding BindingContext.UpdateCommand, Source={x:Reference WorkoutList}}"
+                                            CommandParameter="{Binding}" />
+
+                                        <!-- DELETE BUTTON -->
+                                        <Button Text="Xóa"
+                                            TextColor="White"
+                                            BackgroundColor="Red"
+                                            Command="{Binding BindingContext.DeleteCommand, Source={x:Reference WorkoutList}}"
+                                            CommandParameter="{Binding}" />
+
+                                    </HorizontalStackLayout>
+
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+                <Button Text="⬅️ Trở lại" Clicked="Back_Clicked" BackgroundColor="#2196F3" TextColor="white" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

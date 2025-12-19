@@ -1,0 +1,25 @@
+<Shell
+    x:Class="GymManager.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:GymManager.Views">
+
+    <!-- Trang chính -->
+    <ShellContent Route="LoginPage" ContentTemplate="{DataTemplate views:LoginPage}" />
+    <ShellContent Route="RegisterPage" ContentTemplate="{DataTemplate views:RegisterPage}" />
+    <ShellContent Route="HomePage" ContentTemplate="{DataTemplate views:HomePage}" />
+
+    <!-- Trang thêm / xem thành viên -->
+    <ShellContent Route="AddMemberPage" ContentTemplate="{DataTemplate views:AddMemberPage}" />
+    <ShellContent Route="ViewMemberPage" ContentTemplate="{DataTemplate views:ViewMemberPage}" />
+    <ShellContent Route="PaymentPage" ContentTemplate="{DataTemplate views:PaymentPage}" />
+    <ShellContent Route="ViewManagerPage" ContentTemplate="{DataTemplate views:ViewManagerPage}" />
+    <ShellContent Route="ViewManager" ContentTemplate="{DataTemplate views:ViewManagerPage}" />
+    <ShellContent Route="Payment" ContentTemplate="{DataTemplate views:PaymentPage}" />
+    <ShellContent Route="ViewPaymentPage" ContentTemplate="{DataTemplate views:ViewPaymentPage}" />
+    <ShellContent Route="WorkoutPlanPage" ContentTemplate="{DataTemplate views:WorkoutPlanPage}" />
+    <ShellContent Route="ViewWorkoutPlanPage" ContentTemplate="{DataTemplate views:ViewWorkoutPlanPage}" />
+
+
+
+</Shell>

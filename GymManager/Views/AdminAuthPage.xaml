@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="GymManager.Views.AdminAuthPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="☑️ Trang Xác Thực Từ Admin">
+
+
+    <Grid>
+
+        <!-- Ảnh nền -->
+        <Image Source="adminauth.jpg"
+          Aspect="AspectFill"
+          Opacity="0.6"
+          Grid.RowSpan="1"/>
+        <Grid Padding="20">
+        <VerticalStackLayout Spacing="20" VerticalOptions="Center">
+
+            <Label Text="Xác Thực Admin"
+                   FontSize="26"
+                   HorizontalOptions="Center"
+                   FontAttributes="Bold"
+                   TextColor="DarkRed"/>
+
+            <Entry Placeholder="Nhập Mật Mã Admin"
+                   IsPassword="True"
+                   Text="{Binding AdminKey}"
+                   BackgroundColor="White"
+                   TextColor="Black"/>
+
+            <Button Text="Xác Nhận"
+                    Command="{Binding VerifyCommand}"
+                    BackgroundColor="#1976D2"
+                    TextColor="White"
+                    CornerRadius="20"/>
+
+            <Button Text="Hủy"
+                    Clicked="Cancel_Clicked"
+                    BackgroundColor="Gray"
+                    TextColor="White"
+                    CornerRadius="20"/>
+        </VerticalStackLayout>
+    </Grid>
+        </Grid>
+</ContentPage>

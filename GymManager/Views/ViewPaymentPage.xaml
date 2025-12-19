@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GymManager.Views.ViewPaymentPage"
+             Title="📊 Trang Lịch Sử Thanh Toán">
+
+    <Grid>
+
+        <!-- Ảnh nền -->
+        <Image Source="viewpayment1.jpg"
+Aspect="AspectFill"
+Opacity="0.6"
+Grid.RowSpan="1"/>
+        <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Tiêu đề -->
+            <Label Text="Lịch Sử Thanh Toán"
+                   FontAttributes="Bold"
+                   FontSize="24"
+                   HorizontalOptions="Center" />
+
+            <!-- Ô tìm kiếm -->
+            <Entry
+                Placeholder="Nhập tên thành viên để tìm..."
+                Text="{Binding SearchName}"
+                FontSize="16"/>
+
+                <Button Text="🔎 Tìm Kiếm"
+                    Command="{Binding SearchCommand}"
+                    BackgroundColor="#1976D2"
+                    TextColor="White"
+                    CornerRadius="10"/>
+
+            <!-- Danh sách Payment -->
+            <CollectionView ItemsSource="{Binding Payments}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="15" Margin="0,10"
+                               CornerRadius="10"
+                               HasShadow="True"
+                               BackgroundColor="LightBlue">
+
+                            <VerticalStackLayout>
+
+                                <Label Text="Tên:"
+                                FontSize="14"
+                                TextColor="Black"/>
+                                <Label Text="{Binding MemberName}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"/>
+
+                                <Label Text="Số điện thoại:"
+FontSize="14"
+TextColor="Black"/>
+
+                                <Label Text="{Binding Phone}"
+                                       FontSize="14"
+                                       TextColor="Gray"/>
+
+                                <Label Text="Số tiền:"
+                                       FontSize="14"
+                                       TextColor="Black"/>
+
+                                
+                                <Label Text="{Binding Amount}"
+                                       FontSize="16"
+                                       TextColor="Green"/>
+                                <Label Text="Ngày thanh toán:"
+FontSize="14"
+TextColor="Black"/>
+                                <Label Text="{Binding PayDate}"
+                                       FontSize="14"
+                                       TextColor="Black"/>
+
+                         
+                            </VerticalStackLayout>
+
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+                <Button Text="⬅️ Trở lại"
+Clicked="Back_Clicked"
+BackgroundColor="Green"
+TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+        </Grid>
+</ContentPage>
